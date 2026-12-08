@@ -1,3 +1,4 @@
+// Redrive Cars Main Branch v1.0
 console.log("APP JS LOADED");
 async function loadBrands() {
 
