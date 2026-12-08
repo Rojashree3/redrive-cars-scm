@@ -1,3 +1,4 @@
+// Redrive Cars Price Compare Branch
 console.log("APP JS LOADED");
 async function loadBrands() {
 
