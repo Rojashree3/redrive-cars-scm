@@ -578,4 +578,4 @@ function getCarPrice(){
         behavior: "smooth"
     });
 
-}
+}// EMI Calculator logic added for CR-1 
