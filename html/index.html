@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>REDRIVE CARS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<script>
+
+function openSignup(){
+
+    document.getElementById("loginPopup")
+            .style.display="none";
+
+    document.getElementById("signupPopup")
+            .style.display="block";
+}
+
+async function signupUser(){
+
+    const name =
+        document.getElementById("signupName").value;
+
+    const email =
+        document.getElementById("signupEmail").value;
+
+    const phone =
+        document.getElementById("signupPhone").value;
+
+    const password =
+        document.getElementById("signupPassword").value;
+
+    await fetch(
+        "http://localhost:5000/signup",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                name,
+                email,
+                phone,
+                password
+            })
+        }
+    );
+
+    alert("Account Created");
+
+    document.getElementById("signupPopup")
+            .style.display="none";
+
+    document.getElementById("loginPopup")
+            .style.display="block";
+}
+
+</script>
+<script>
+window.onload = function(){
+
+    const loggedIn =
+        sessionStorage.getItem("loggedIn");
+
+    if(loggedIn === "true"){
+
+        document.getElementById("loginPopup")
+                .style.display = "none";
+    }
+}
+</script>
+<body>
+
+<!-- LOGIN POPUP -->
+<div id="loginPopup" class="login-popup">
+
+    <div class="login-card">
+
+        <h1>Welcome Back</h1>
+
+        <p>Log in to your Redrive Cars account</p>
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email">
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password">
+
+        <div class="remember-row">
+
+            <div class="remember-left">
+                <input type="checkbox">
+                <span>Remember me</span>
+            </div>
+
+            <a href="#">
+                Forgot password?
+            </a>
+
+        </div>
+
+       <button onclick="loginUser()">
+    Log In
+</button>
+
+        <div class="divider">
+            or
+        </div>
+
+        <button class="social-btn">
+    <i class="fa-brands fa-google"></i>
+    Continue with Google
+</button>
+
+        <button class="social-btn">
+    <i class="fa-brands fa-apple"></i>
+    Continue with Apple
+</button>
+
+        Don't have an account?
+<a href="#" onclick="openSignup()">
+    Sign up
+</a>
+
+    </div>
+
+</div>
+<div id="signupPopup"
+     style="display:none;"
+     class="login-popup">
+
+    <div class="login-card">
+
+        <h1>Create Account</h1>
+
+        <input
+            type="text"
+            id="signupName"
+            placeholder="Full Name">
+
+        <input
+            type="email"
+            id="signupEmail"
+            placeholder="Email">
+
+        <input
+            type="text"
+            id="signupPhone"
+            placeholder="Phone">
+
+        <input
+            type="password"
+            id="signupPassword"
+            placeholder="Password">
+
+        <button onclick="signupUser()">
+            Create Account
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN PAGE -->
+<div class="hero">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="../images/logo.png" alt="Redrive Cars">
+        </div>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="faq.html">FAQs</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+       <div class="search-bar">
+
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="Search car model"
+        onkeypress="searchCar(event)"
+    >
+
+</div>
+
+    </div>
+
+    <!-- BUY / SELL -->
+    <div class="center-actions">
+        <a href="buy.html">BUY CAR</a>
+        <a href="sell.html">SELL CAR</a>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <a href="filter.html" class="filter-box">PRICE RANGE</a>
+        <a href="transmission.html" class="filter-box">TRANSMISSION</a>
+        <a href="year.html" class="filter-box">YEAR</a>
+        <a href="fuel.html" class="filter-box">FUEL</a>
+        <a href="km.html" class="filter-box">KM DRIVEN</a>
+    </div>
+
+</div>
+
+<script>
+
+async function loginUser(){
+    
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const response = await fetch(
+        "http://localhost:5000/login",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                email,
+                password
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if(data.success){
+        sessionStorage.setItem("loggedIn","true");
+
+        alert("Login Successful");
+
+        document.getElementById("loginPopup")
+                .style.display = "none";
+    }
+    else{
+
+        alert(data.message);
+    }
+}
+
+</script>
+<script src="../js/app.js"></script>
+</body>
+</html>

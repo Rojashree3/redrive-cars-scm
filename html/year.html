@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Year</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page">
+
+<div class="year-container">
+
+    <h1>SELECT MANUFACTURING YEAR</h1>
+
+    <form onsubmit="applyYearFilter(event)">
+        <label>YEAR</label>
+
+        <select id="yearSelect" required>
+            <option value="">Select year</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+        </select>
+
+        <button type="submit">APPLY FILTER</button>
+    </form>
+
+    <div class="back">
+        <a href="index.html">← BACK TO HOME</a>
+    </div>
+
+</div>
+
+<script>
+function applyYearFilter(e) {
+    e.preventDefault();
+    const year = document.getElementById("yearSelect").value;
+    localStorage.setItem("selectedYearFilter", year);
+    window.location.href = "year-results.html";
+}
+</script>
+
+</body>
+</html>

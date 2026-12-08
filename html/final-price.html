@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Car Price</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page" onload="loadFinalPrice()">
+
+<div class="sell-container">
+
+    <!-- TOP BAR -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:50px;">
+        <span style="font-size:26px; cursor:pointer;" onclick="history.back()">←</span>
+        <span style="font-size:18px; letter-spacing:2px;">7/9</span>
+    </div>
+
+    <!-- CAR NAME -->
+    <h1 id="finalCarName" style="margin-bottom:40px;">
+        Car Name
+    </h1>
+
+    <!-- PRICE CARD -->
+    <div class="final-summary center-summary">
+
+        <div class="summary-price big-price">
+            ₹ <span id="finalPrice">--</span>
+        </div>
+
+        <div class="summary-note">
+            Estimated resale value based on current market trends
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="final-actions">
+        <button class="book">BOOK INSPECTION</button>
+        <button class="test">CONTACT SELLER</button>
+    </div>
+
+    <!-- BACK -->
+    <div class="back" style="margin-top:60px;">
+        <a href="brand-models.html">← BACK TO MODELS</a>
+    </div>
+
+</div>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

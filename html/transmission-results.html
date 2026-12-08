@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cars by Transmission</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page" onload="loadTransmissionResults()">
+
+<div class="header">
+    Cars by Transmission
+</div>
+
+<div id="subTitle" style="padding: 0 60px 30px; letter-spacing: 3px;"></div>
+
+<div class="sedan-page-grid" id="resultsGrid"></div>
+
+<div class="back">
+    <a href="transmission.html">← BACK TO TRANSMISSION</a>
+</div>
+
+<script>
+function loadTransmissionResults() {
+    const type = localStorage.getItem("selectedTransmission");
+    const grid = document.getElementById("resultsGrid");
+    const title = document.getElementById("subTitle");
+
+    grid.innerHTML = "";
+
+    if (type === "manual") {
+        title.innerText = "MANUAL TRANSMISSION CARS";
+
+        grid.innerHTML = `
+        <a href="dzire-details.html" class="sedan-page-card">
+            <img src="../images/dzire.jpg">
+            <div class="sedan-page-text">
+                <h3>2019 Maruti Suzuki Dzire</h3>
+                <p>Manual · ₹6,85,000</p>
+            </div>
+        </a>
+
+        <a href="city-details.html" class="sedan-page-card">
+            <img src="../images/city.jpg">
+            <div class="sedan-page-text">
+                <h3>2018 Honda City</h3>
+                <p>Manual · ₹8,20,000</p>
+            </div>
+        </a>
+
+        <a href="i20-details.html" class="sedan-page-card">
+            <img src="../images/i20.jpg">
+            <div class="sedan-page-text">
+                <h3>2021 Hyundai i20</h3>
+                <p>Manual · ₹8,90,000</p>
+            </div>
+        </a>
+
+        <a href="sonet-details.html" class="sedan-page-card">
+            <img src="../images/sonet.jpg">
+            <div class="sedan-page-text">
+                <h3>2021 Kia Sonet</h3>
+                <p>Manual · ₹10,50,000</p>
+            </div>
+        </a>
+
+        <a href="scala-details.html" class="sedan-page-card">
+            <img src="../images/scala.jpg">
+            <div class="sedan-page-text">
+                <h3>2019 Skoda Scala</h3>
+                <p>Manual · ₹14,50,000</p>
+            </div>
+        </a>
+
+        <a href="verna-details.html" class="sedan-page-card">
+            <img src="../images/verna.jpg">
+            <div class="sedan-page-text">
+                <h3>2020 Hyundai Verna</h3>
+                <p>Manual · ₹9,50,000</p>
+            </div>
+        </a>
+        `;
+    }
+
+    if (type === "automatic") {
+        title.innerText = "AUTOMATIC TRANSMISSION CARS";
+
+        grid.innerHTML = `
+        <a href="golf-details.html" class="sedan-page-card">
+            <img src="../images/golf.jpg">
+            <div class="sedan-page-text">
+                <h3>2020 Volkswagen Golf GTI</h3>
+                <p>Automatic · ₹28,00,000</p>
+            </div>
+        </a>
+
+        <a href="corolla-cross-details.html" class="sedan-page-card">
+            <img src="../images/corolla-cross.jpg">
+            <div class="sedan-page-text">
+                <h3>2022 Toyota Corolla Cross</h3>
+                <p>Automatic · ₹18,90,000</p>
+            </div>
+        </a>
+
+        <a href="volvo-details.html" class="sedan-page-card">
+            <img src="../images/volvo.jpg">
+            <div class="sedan-page-text">
+                <h3>2020 Volvo XC90</h3>
+                <p>Automatic · ₹32,00,000</p>
+            </div>
+        </a>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>

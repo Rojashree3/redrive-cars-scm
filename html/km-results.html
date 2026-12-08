@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cars by KM Driven</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page" onload="loadKmResults()">
+
+<div class="header">
+    Cars by KM Driven
+</div>
+
+<div id="kmTitle" style="padding: 0 60px 30px; letter-spacing: 3px;"></div>
+
+<div class="sedan-page-grid" id="kmGrid"></div>
+
+<div class="back">
+    <a href="km.html">← BACK TO KM FILTER</a>
+</div>
+
+<script>
+const kmCars = [
+    { km: 22000, name: "Hyundai i20", price: "₹8,90,000", img: "i20.jpg", link: "i20-details.html" },
+    { km: 28000, name: "Kia Sonet", price: "₹10,50,000", img: "sonet.jpg", link: "sonet-details.html" },
+    { km: 30000, name: "Honda City", price: "₹8,20,000", img: "city.jpg", link: "city-details.html" },
+    { km: 35000, name: "Skoda Scala", price: "₹14,50,000", img: "scala.jpg", link: "scala-details.html" },
+    { km: 41500, name: "Maruti Dzire", price: "₹6,85,000", img: "dzire.jpg", link: "dzire-details.html" },
+    { km: 48000, name: "Volkswagen Golf GTI", price: "₹28,00,000", img: "golf.jpg", link: "golf-details.html" }
+];
+
+function loadKmResults() {
+    const range = localStorage.getItem("selectedKmRange");
+    const grid = document.getElementById("kmGrid");
+    const title = document.getElementById("kmTitle");
+
+    let filtered = [];
+
+    if (range === "below10") {
+        title.innerText = "BELOW 10,000 KM";
+        filtered = kmCars.filter(c => c.km < 10000);
+    }
+    else if (range === "10to30") {
+        title.innerText = "10,000 – 30,000 KM";
+        filtered = kmCars.filter(c => c.km >= 10000 && c.km <= 30000);
+    }
+    else if (range === "30to60") {
+        title.innerText = "30,000 – 60,000 KM";
+        filtered = kmCars.filter(c => c.km > 30000 && c.km <= 60000);
+    }
+    else if (range === "60to100") {
+        title.innerText = "60,000 – 1,00,000 KM";
+        filtered = kmCars.filter(c => c.km > 60000 && c.km <= 100000);
+    }
+    else if (range === "above100") {
+        title.innerText = "ABOVE 1,00,000 KM";
+        filtered = kmCars.filter(c => c.km > 100000);
+    }
+
+    if (filtered.length === 0) {
+        grid.innerHTML =
+            "<p style='padding:60px; font-size:18px;'>No cars available in this KM range.</p>";
+        return;
+    }
+
+    filtered.forEach(car => {
+        grid.innerHTML += `
+        <a href="${car.link}" class="sedan-page-card">
+            <img src="../images/${car.img}">
+            <div class="sedan-page-text">
+                <h3>${car.name}</h3>
+                <p>${car.km.toLocaleString()} KM · ${car.price}</p>
+            </div>
+        </a>`;
+    });
+}
+</script>
+
+</body>
+</html>

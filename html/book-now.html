@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Car</title>
+
+<style>
+
+body{
+    background:#111;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.booking-box{
+    width:500px;
+    background:#1f1f1f;
+    padding:30px;
+    border-radius:12px;
+}
+
+h1{
+    color:white;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="booking-box">
+
+    <h1>BOOK CAR</h1>
+
+    <input
+        type="text"
+        id="fullName"
+        placeholder="Full Name">
+
+    <input
+        type="text"
+        id="phone"
+        placeholder="Phone Number">
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Email Address">
+
+    <button onclick="bookCar()">
+        CONFIRM BOOKING
+    </button>
+
+</div>
+
+<script>
+
+async function bookCar(){
+
+    const full_name =
+        document.getElementById("fullName").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const car_name =
+        localStorage.getItem("selectedCar");
+
+    const total_price =
+        localStorage.getItem("finalPrice");
+
+    const response = await fetch(
+        "http://localhost:5000/api/book-car",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                full_name,
+                phone,
+                email,
+                car_name,
+                total_price
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    window.location.href="payment.html";
+}
+
+</script>
+
+</body>
+</html>

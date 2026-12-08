@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fuel Type</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page">
+
+<div class="fuel-container">
+
+    <h1>SELECT FUEL TYPE</h1>
+
+    <form onsubmit="applyFuelFilter(event)">
+        <label>FUEL TYPE</label>
+
+        <select id="fuelSelect" required>
+            <option value="">Select fuel type</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="CNG">CNG</option>
+            <option value="Electric">Electric</option>
+            <option value="Hybrid">Hybrid</option>
+        </select>
+
+        <button type="submit">APPLY FILTER</button>
+    </form>
+
+    <div class="back">
+        <a href="index.html">← BACK TO HOME</a>
+    </div>
+
+</div>
+
+<script>
+function applyFuelFilter(e) {
+    e.preventDefault();
+    const fuel = document.getElementById("fuelSelect").value;
+    localStorage.setItem("selectedFuel", fuel);
+    window.location.href = "fuel-results.html";
+}
+</script>
+
+</body>
+</html>

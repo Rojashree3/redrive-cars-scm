@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cars by Fuel Type</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page" onload="loadFuelResults()">
+
+<div class="header">
+    Cars by Fuel Type
+</div>
+
+<div id="fuelTitle" style="padding: 0 60px 30px; letter-spacing: 3px;"></div>
+
+<div class="sedan-page-grid" id="fuelGrid"></div>
+
+<div class="back">
+    <a href="fuel.html">← BACK TO FUEL FILTER</a>
+</div>
+
+<script>
+const fuelCars = [
+    { fuel: "Petrol", name: "Hyundai i20", price: "₹8,90,000", img: "i20.jpg", link: "i20-details.html" },
+    { fuel: "Petrol", name: "Honda City", price: "₹8,20,000", img: "city.jpg", link: "city-details.html" },
+    { fuel: "Petrol", name: "Kia Sonet", price: "₹10,50,000", img: "sonet.jpg", link: "sonet-details.html" },
+    { fuel: "Petrol", name: "Volkswagen Golf GTI", price: "₹28,00,000", img: "golf.jpg", link: "golf-details.html" },
+    { fuel: "Diesel", name: "Toyota Corolla Cross", price: "₹18,90,000", img: "corolla-cross.jpg", link: "corolla-cross-details.html" },
+    { fuel: "Diesel", name: "Volvo XC90", price: "₹32,00,000", img: "volvo.jpg", link: "volvo-details.html" }
+];
+
+function loadFuelResults() {
+    const selectedFuel = localStorage.getItem("selectedFuel");
+    const grid = document.getElementById("fuelGrid");
+    const title = document.getElementById("fuelTitle");
+
+    title.innerText = `${selectedFuel.toUpperCase()} CARS`;
+
+    const filtered = fuelCars.filter(car => car.fuel === selectedFuel);
+
+    if (filtered.length === 0) {
+        grid.innerHTML =
+            "<p style='padding:60px; font-size:18px;'>No cars available for this fuel type.</p>";
+        return;
+    }
+
+    filtered.forEach(car => {
+        grid.innerHTML += `
+        <a href="${car.link}" class="sedan-page-card">
+            <img src="../images/${car.img}">
+            <div class="sedan-page-text">
+                <h3>${car.name}</h3>
+                <p>${car.fuel} · ${car.price}</p>
+            </div>
+        </a>`;
+    });
+}
+</script>
+
+</body>
+</html>

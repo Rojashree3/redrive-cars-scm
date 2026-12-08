@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+
+    <style>
+
+    body{
+        background:#000;
+        font-family:Arial, sans-serif;
+        color:white;
+        display:flex;
+        justify-content:center;
+        padding:40px;
+    }
+
+    .container{
+        width:700px;
+        background:#2b2b2b;
+        padding:30px;
+        border-radius:20px;
+    }
+
+    .row{
+        display:flex;
+        justify-content:space-between;
+        margin:25px 0;
+        font-size:28px;
+    }
+
+    .total{
+        display:flex;
+        justify-content:space-between;
+        margin-top:50px;
+        font-size:45px;
+        font-weight:bold;
+        color:#b88cff;
+    }
+
+    button{
+        width:100%;
+        padding:20px;
+        margin-top:30px;
+        font-size:28px;
+        border:none;
+        border-radius:12px;
+        background:#4d8df5;
+        color:white;
+        cursor:pointer;
+    }
+
+    #qrSection{
+        display:none;
+        text-align:center;
+        margin-top:40px;
+    }
+
+    #qrSection img{
+        width:300px;
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row">
+        <span>Car Price</span>
+        <span id="carPrice"></span>
+    </div>
+
+    <div class="row">
+        <span>RC Transfer</span>
+        <span>₹5,701</span>
+    </div>
+
+    <div class="row">
+        <span>Insurance</span>
+        <span>₹9,153</span>
+    </div>
+
+    <div class="row">
+        <span>TCS</span>
+        <span>₹19,429</span>
+    </div>
+
+    <div class="row">
+        <span>GST</span>
+        <span>₹6,181</span>
+    </div>
+
+    <div class="total">
+        <span>Total</span>
+        <span id="totalPrice"></span>
+    </div>
+
+    <button onclick="openCardPopup()">
+    PAY BY CARD
+</button>
+
+<button onclick="showQR()">
+    PAY BY QR
+</button>
+
+<div id="qrSection">
+
+    <h2>Scan QR to Pay</h2>
+
+    <img src="../images/qr.png">
+
+    <h3 id="amountText"></h3>
+
+</div>
+</div>
+
+
+<div id="cardPopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+">
+
+<div style="
+width:500px;
+margin:100px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+color:black;
+">
+
+<h2>Card Payment</h2>
+
+<input
+id="cardName"
+placeholder="Card Holder Name"
+style="width:90%;padding:12px;"><br><br>
+
+<input
+id="cardNumber"
+placeholder="Card Number"
+style="width:90%;padding:12px;"><br><br>
+
+<input
+id="expiry"
+placeholder="MM/YY"
+style="width:90%;padding:12px;"><br><br>
+
+<input
+id="cvv"
+placeholder="CVV"
+style="width:90%;padding:12px;"><br><br>
+
+<button onclick="openOtpPopup()">
+PAY NOW
+</button>
+
+<button onclick="closeCardPopup()">
+CANCEL
+</button>
+
+</div>
+
+</div>
+<div id="otpPopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+">
+
+<div style="
+width:450px;
+margin:150px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+color:black;
+">
+
+<h2>OTP Verification</h2>
+
+<p style="color:red;font-weight:bold;">
+Demo OTP: 123456
+</p>
+
+<input
+id="otp"
+placeholder="Enter OTP"
+style="width:90%;padding:12px;"><br><br>
+
+<button onclick="verifyOtp()">
+VERIFY
+</button>
+
+<button onclick="closeOtpPopup()">
+CANCEL
+</button>
+
+</div>
+
+</div>
+<script>
+function openCardPopup(){
+
+    document.getElementById("cardPopup")
+    .style.display="block";
+
+}
+
+function closeCardPopup(){
+
+    document.getElementById("cardPopup")
+    .style.display="none";
+
+}
+
+function openOtpPopup(){
+
+    const name =
+    document.getElementById("cardName").value.trim();
+
+    const card =
+    document.getElementById("cardNumber").value.trim();
+
+    const expiry =
+    document.getElementById("expiry").value.trim();
+
+    const cvv =
+    document.getElementById("cvv").value.trim();
+
+    if(name==="" || card==="" || expiry==="" || cvv===""){
+
+        alert("Please fill all card details.");
+
+        return;
+    }
+
+    closeCardPopup();
+
+    document.getElementById("otpPopup")
+            .style.display="block";
+}
+
+function closeOtpPopup(){
+
+    document.getElementById("otpPopup")
+    .style.display="none";
+
+}
+
+function verifyOtp(){
+
+    const otp =
+    document.getElementById("otp").value.trim();
+
+    if(otp==="123456"){
+
+        closeOtpPopup();
+
+        alert("Payment Successful!");
+
+        window.location.href="success.html";
+
+    }
+    else{
+
+        alert("Invalid OTP");
+
+        document.getElementById("otp").value="";
+
+    }
+
+}
+const carPrice =
+Number(localStorage.getItem("carPrice"));
+
+document.getElementById("carPrice").innerText =
+"₹" + carPrice.toLocaleString("en-IN");
+
+const rcTransfer = 5701;
+const insurance = 9153;
+const tcs = 19429;
+const gst = 6181;
+
+const total =
+carPrice +
+rcTransfer +
+insurance +
+tcs +
+gst;
+
+document.getElementById("totalPrice").innerText =
+"₹" + total.toLocaleString("en-IN");
+
+document.getElementById("amountText").innerText =
+"Amount: ₹" + total.toLocaleString("en-IN");
+
+function showQR(){
+
+    document.getElementById("qrSection")
+            .style.display = "block";
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transmission</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page">
+
+<div class="transmission-container">
+
+    <h1>SELECT TRANSMISSION</h1>
+
+    <!-- TRANSMISSION FORM -->
+    <form onsubmit="applyTransmissionFilter(event)">
+        <label>TRANSMISSION TYPE</label>
+
+        <select id="transmissionSelect" required>
+            <option value="">Select transmission</option>
+            <option value="manual">Manual</option>
+            <option value="automatic">Automatic</option>
+        </select>
+
+        <button type="submit">APPLY FILTER</button>
+    </form>
+
+    <!-- BACK -->
+    <div class="back">
+        <a href="index.html">← BACK TO HOME</a>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function applyTransmissionFilter(e) {
+    e.preventDefault();
+    const type = document.getElementById("transmissionSelect").value;
+    localStorage.setItem("selectedTransmission", type);
+    window.location.href = "transmission-results.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Price Range</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page">
+
+<div class="price-container">
+
+    <h1>SELECT PRICE RANGE</h1>
+
+    <form onsubmit="applyPriceFilter(event)">
+        <label>PRICE RANGE</label>
+
+        <select id="priceRange" required>
+            <option value="">Select price range</option>
+            <option value="below5">Below ₹5,00,000</option>
+            <option value="5to10">₹5,00,000 – ₹10,00,000</option>
+            <option value="10to20">₹10,00,000 – ₹20,00,000</option>
+            <option value="20to40">₹20,00,000 – ₹40,00,000</option>
+            <option value="above40">Above ₹40,00,000</option>
+        </select>
+
+        <button type="submit">APPLY FILTER</button>
+    </form>
+
+    <div class="back">
+        <a href="index.html">← BACK TO HOME</a>
+    </div>
+
+</div>
+
+<script>
+function applyPriceFilter(e) {
+    e.preventDefault();
+    const range = document.getElementById("priceRange").value;
+    localStorage.setItem("selectedPriceRange", range);
+    window.location.href = "price-filter-results.html";
+}
+</script>
+
+</body>
+</html>

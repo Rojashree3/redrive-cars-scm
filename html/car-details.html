@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Car Details</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<div id="inspectionPopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+z-index:9999;
+">
+
+    <div style="
+    width:700px;
+    margin:40px auto;
+    background:#1f1f1f;
+    padding:30px;
+    color:white;
+    border-radius:12px;
+    ">
+
+        <h2>BOOK INSPECTION</h2>
+
+        <input type="text"
+               id="fullName"
+               placeholder="Full Name"><br><br>
+
+        <input type="text"
+               id="phone"
+               placeholder="Mobile Number"><br><br>
+
+        <input type="email"
+               id="email"
+               placeholder="Email Address"><br><br>
+
+        <input type="date"
+               id="inspectionDate"><br><br>
+
+        <input type="text"
+               id="timeSlot"
+               placeholder="Preferred Time"><br><br>
+
+        <input type="text"
+               id="address"
+               placeholder="Inspection Address"><br><br>
+
+        <button onclick="bookInspection()">
+            CONFIRM BOOKING
+        </button>
+
+        <button onclick="closeInspectionPopup()">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+<div id="sellerPopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+z-index:9999;
+">
+
+<div style="
+width:700px;
+margin:40px auto;
+background:#1f1f1f;
+padding:30px;
+color:white;
+border-radius:12px;
+">
+
+<h2>CONTACT SELLER</h2>
+
+<input type="text"
+id="sellerName"
+placeholder="Full Name"><br><br>
+
+<input type="text"
+id="sellerPhone"
+placeholder="Mobile Number"><br><br>
+
+<input type="email"
+id="sellerEmail"
+placeholder="Email Address"><br><br>
+
+<button onclick="contactSeller()">
+CONTACT SELLER
+</button>
+
+<button onclick="closeSellerPopup()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+<script>
+
+function openInspectionPopup(){
+
+    document.getElementById("inspectionPopup")
+            .style.display = "block";
+}
+
+function closeInspectionPopup(){
+
+    document.getElementById("inspectionPopup")
+            .style.display = "none";
+}
+
+async function bookInspection(){
+
+    const full_name =
+        document.getElementById("fullName").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const inspection_date =
+        document.getElementById("inspectionDate").value;
+
+    const time_slot =
+        document.getElementById("timeSlot").value;
+
+    const address =
+        document.getElementById("address").value;
+
+    const response = await fetch(
+        "http://localhost:5000/api/book-inspection",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                full_name,
+                phone,
+                email,
+                inspection_date,
+                time_slot,
+                address
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    closeInspectionPopup();
+}
+   function openSellerPopup(){
+
+    document.getElementById("sellerPopup")
+            .style.display = "block";
+}
+
+function closeSellerPopup(){
+
+    document.getElementById("sellerPopup")
+            .style.display = "none";
+}
+
+async function contactSeller(){
+
+    const full_name =
+        document.getElementById("sellerName").value;
+
+    const phone =
+        document.getElementById("sellerPhone").value;
+
+    const email =
+        document.getElementById("sellerEmail").value;
+
+    const car_name =
+        document.getElementById("carName").innerText;
+
+    try{
+
+        const response = await fetch(
+            "http://localhost:5000/api/contact-seller",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    full_name,
+                    phone,
+                    email,
+                    car_name
+                })
+            }
+        );
+
+        const text = await response.text();
+
+        alert(text);
+
+        closeSellerPopup();
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(error.message);
+
+    }
+
+}
+
+</script>
+<body class="dark-page" onload="loadCarDetails(); loadFinalPrice()">
+
+
+<div class="details-container">
+
+    <div class="details-left highlight">
+        
+    </div>
+
+    <div class="details-right">
+        <h1 id="carName">Car Name</h1>
+
+        <div class="details-info" id="ownerInfo">
+    OWNERSHIP: —
+</div>
+
+
+        <div class="details-price">
+    ESTIMATED CAR VALUE:<br>
+    ₹ <span id="finalPrice">--</span>
+</div>
+
+
+        <div class="details-buttons">
+            <button class="book"
+onclick="openInspectionPopup()">
+
+BOOK INSPECTION
+
+
+
+</button>
+            <button class="test"
+            onclick="openSellerPopup()">
+                CONTACT SELLER</button>
+        </div>
+    </div>
+
+</div>
+
+  <!-- BACK -->
+  <div class="back">
+   <a href="owner.html">← BACK</a>
+
+
+</div>
+
+</div>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

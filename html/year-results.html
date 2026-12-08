@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cars by Manufacturing Year</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page" onload="loadYearResults()">
+
+<div class="header">
+    Cars by Manufacturing Year
+</div>
+
+<div id="yearTitle" style="padding: 0 60px 30px; letter-spacing: 3px;"></div>
+
+<div class="sedan-page-grid" id="yearGrid"></div>
+
+<div class="back">
+    <a href="year.html">← BACK TO YEAR FILTER</a>
+</div>
+
+<script>
+const carsByYear = [
+    { year: 2021, name: "Honda City", price: "₹8,20,000", img: "city.jpg", link: "city-details.html" },
+    { year: 2020, name: "Hyundai Verna", price: "₹9,50,000", img: "verna.jpg", link: "verna-details.html" },
+    { year: 2022, name: "Volvo XC90", price: "₹32,00,000", img: "volvo.jpg", link: "volvo-details.html" },
+    { year: 2019, name: "Maruti Dzire", price: "₹6,85,000", img: "dzire.jpg", link: "dzire-details.html" },
+    { year: 2018, name: "Skoda Scala", price: "₹14,50,000", img: "scala.jpg", link: "scala-details.html" }
+];
+
+function loadYearResults() {
+    const selectedYear = localStorage.getItem("selectedYearFilter");
+    const grid = document.getElementById("yearGrid");
+    const title = document.getElementById("yearTitle");
+
+    title.innerText = `CARS FROM ${selectedYear}`;
+    const filtered = carsByYear.filter(car => car.year == selectedYear);
+
+    if (filtered.length === 0) {
+        grid.innerHTML =
+            "<p style='padding:60px; font-size:18px;'>No cars available for this year.</p>";
+        return;
+    }
+
+    filtered.forEach(car => {
+        grid.innerHTML += `
+        <a href="${car.link}" class="sedan-page-card">
+            <img src="../images/${car.img}">
+            <div class="sedan-page-text">
+                <h3>${car.year} ${car.name}</h3>
+                <p>${car.price}</p>
+            </div>
+        </a>`;
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Car Details</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<div id="bookingPopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+z-index:9999;
+">
+
+<div style="
+width:700px;
+margin:40px auto;
+background:#1f1f1f;
+padding:30px;
+color:white;
+border-radius:12px;
+">
+
+<h2>BOOK NOW</h2>
+
+<input type="text"
+id="fullName"
+placeholder="Full Name"><br><br>
+
+<input type="text"
+id="phone"
+placeholder="Mobile Number"><br><br>
+
+<input type="email"
+id="email"
+placeholder="Email Address"><br><br>
+<button onclick="bookCar()">
+    CONFIRM BOOKING
+</button>
+
+<button onclick="closeBookingPopup()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+<div id="bookingPopup">
+...
+</div>
+
+<!-- TEST DRIVE POPUP START -->
+
+<div id="testDrivePopup" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+z-index:9999;
+">
+
+<div style="
+width:700px;
+margin:40px auto;
+background:#1f1f1f;
+padding:30px;
+color:white;
+border-radius:12px;
+">
+
+<h2>FREE TEST DRIVE</h2>
+
+<input type="text"
+id="tdName"
+placeholder="Full Name"><br><br>
+
+<input type="text"
+id="tdPhone"
+placeholder="Mobile Number"><br><br>
+
+<input type="email"
+id="tdEmail"
+placeholder="Email Address"><br><br>
+
+<button onclick="bookTestDrive()">
+    CONFIRM
+</button>
+
+<button onclick="closeTestDrivePopup()">
+    CLOSE
+</button>
+
+</div>
+
+</div>
+
+<!-- TEST DRIVE POPUP END -->
+
+<script>
+
+
+
+function openBookingPopup(){
+
+    document.getElementById("bookingPopup")
+            .style.display = "block";
+}
+
+function closeBookingPopup(){
+
+    document.getElementById("bookingPopup")
+            .style.display = "none";
+}
+
+async function bookCar(){
+
+    console.log("BOOKCAR FUNCTION HIT");
+
+    const full_name =
+        document.getElementById("fullName").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const car_name =
+        document.getElementById("carTitle").innerText;
+
+    const total_price =
+    document.getElementById("price")
+    .innerText
+    .replace(/₹/g, "")
+    .replace(/,/g, "")
+    .trim();
+
+    console.log({
+        full_name,
+        phone,
+        email,
+        car_name,
+        total_price
+    });
+try{
+
+    const response = await fetch(
+    "http://localhost:5000/api/book-car",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                full_name,
+                phone,
+                email,
+                car_name,
+                total_price
+            })
+        }
+    );
+
+    const text = await response.text();
+
+    console.log(text);
+
+    alert(text);
+localStorage.setItem(
+    "carName",
+    car_name
+);
+localStorage.setItem(
+    "carPrice",
+    total_price
+);
+
+window.location.href = "payment.html";
+}
+catch(error){
+
+    console.error(error);
+
+    alert(error.message);
+}
+}
+function openTestDrivePopup(){
+
+    document.getElementById(
+        "testDrivePopup"
+    ).style.display = "block";
+}
+
+function closeTestDrivePopup(){
+
+    document.getElementById(
+        "testDrivePopup"
+    ).style.display = "none";
+}
+
+async function bookTestDrive(){
+
+    const full_name =
+    document.getElementById("tdName").value;
+
+    const phone =
+    document.getElementById("tdPhone").value;
+
+    const email =
+    document.getElementById("tdEmail").value;
+
+    const car_name =
+    document.getElementById("carTitle").innerText;
+
+    const response = await fetch(
+        "http://localhost:5000/api/test-drive",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                full_name,
+                phone,
+                email,
+                car_name
+            })
+        }
+    );
+
+    const text = await response.text();
+
+    alert(text);
+
+    closeTestDrivePopup();
+}
+</script>
+<body class="dark-page">
+
+<div class="details-container">
+
+    <!-- LEFT SIDE IMAGE -->
+    <div class="details-left">
+        <img id="carImage" class="car-image-large">
+    </div>
+
+    <!-- RIGHT SIDE DETAILS -->
+    <div class="details-right">
+
+        <h1 id="carTitle"></h1>
+
+        <div class="details-info">
+
+            <p id="fuel"></p>
+
+            <p id="transmission"></p>
+
+            <p id="km"></p>
+
+            <p id="owner"></p>
+
+        </div>
+
+        <div class="details-price">
+
+            FIXED ON ROAD PRICE:<br>
+
+            <span id="price"></span>
+
+        </div>
+
+        <div class="details-buttons">
+
+            <button class="book"
+onclick="openBookingPopup()">
+
+    BOOK NOW
+
+</button>
+
+<button class="test"
+onclick="openTestDrivePopup()">
+
+    FREE TEST DRIVE
+
+</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+
+<div class="back">
+
+    
+    <a id="backLink">
+        ← BACK
+    </a>
+
+</div>
+<script>
+
+const category = localStorage.getItem("carCategory");
+
+const backLink = document.getElementById("backLink");
+
+if(category === "sedan"){
+
+    backLink.href = "sedan.html";
+    backLink.innerText = "← BACK TO SEDAN PAGE";
+
+}
+else if(category === "suv"){
+
+    backLink.href = "suv.html";
+    backLink.innerText = "← BACK TO SUV PAGE";
+
+}
+else if(category === "hatchback"){
+
+    backLink.href = "hatchback.html";
+    backLink.innerText = "← BACK TO HATCHBACK PAGE";
+
+}
+
+</script>
+<script src="../js/sedan-details.js"></script>
+
+</body>
+</html>

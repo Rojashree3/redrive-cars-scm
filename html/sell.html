@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sell Your Car</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page">
+
+<div class="sell-container">
+
+    <!-- PAGE TITLE -->
+    <h1>SELL CAR ONLINE AT THE BEST PRICE</h1>
+
+    <!-- REGISTRATION INPUT -->
+    <h2>ENTER YOUR CAR REGISTRATION NUMBER</h2>
+
+    <div class="sell-input-row">
+        <input
+type="text"
+id="regNo"
+placeholder="KA01AB1234">
+        <button onclick="getCarPrice()">
+GET YOUR CAR PRICE
+</button>
+    </div>
+
+    <!-- BRAND TITLE -->
+    <h2>SELECT YOUR CAR BRAND TO GET STARTED</h2>
+
+    <!-- BRAND GRID -->
+    <div id="brands" class="sell-brands">
+
+        <div class="brand" onclick="selectBrand(7,'Maruti Suzuki')">
+    <img src="../images/maruti.png" alt="Maruti Suzuki">
+</div>
+
+<div class="brand" onclick="selectBrand(1,'Hyundai')">
+    <img src="../images/hyundai.png" alt="Hyundai">
+</div>
+
+<div class="brand" onclick="selectBrand(2,'Honda')">
+    <img src="../images/honda.png" alt="Honda">
+</div>
+
+<div class="brand" onclick="selectBrand(4,'Volkswagen')">
+    <img src="../images/vw.png" alt="Volkswagen">
+</div>
+
+<div class="brand" onclick="selectBrand(5,'Kia')">
+    <img src="../images/kia.png" alt="Kia">
+</div>
+
+<div class="brand" onclick="selectBrand(6,'Volvo')">
+    <img src="../images/volvo.png" alt="Volvo">
+</div>
+
+<div class="brand" onclick="selectBrand(8,'Skoda')">
+    <img src="../images/skoda.png" alt="Skoda">
+</div>
+
+<div class="brand" onclick="selectBrand(9,'Audi')">
+    <img src="../images/audi.png" alt="Audi">
+</div>
+
+<div class="brand" onclick="selectBrand(10,'BMW')">
+    <img src="../images/bmw.png" alt="BMW">
+</div>
+<!-- Tata Motors -->
+<!-- Renault -->
+<!-- Ford -->
+<!-- Mahindra -->
+<!-- Mercedes-Benz -->
+ <div class="brand" onclick="selectBrand(11,'Tata Motors')">
+    <img src="../images/tata.png" alt="Tata Motors">
+</div>
+
+<div class="brand" onclick="selectBrand(12,'Mahindra')">
+    <img src="../images/mahindra.png" alt="Mahindra">
+</div>
+
+<div class="brand" onclick="selectBrand(13,'Ford')">
+    <img src="../images/ford.png" alt="Ford">
+</div>
+
+<div class="brand" onclick="selectBrand(14,'Mercedes-Benz')">
+    <img src="../images/mercedes.png" alt="Mercedes-Benz">
+</div>
+
+<div class="brand" onclick="selectBrand(15,'Renault')">
+    <img src="../images/renault.png" alt="Renault">
+</div>
+
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="back">
+        <a href="index.html">← BACK TO HOME</a>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="../js/app.js"></script>
+
+</body>
+</html>

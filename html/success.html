@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Payment Successful</title>
+
+<style>
+
+body{
+
+    margin:0;
+    background:#000;
+    font-family:Arial,sans-serif;
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+}
+
+.card{
+
+    width:650px;
+    background:#242424;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+
+    box-shadow:0 0 25px rgba(255,255,255,.15);
+
+}
+
+.tick{
+
+    font-size:90px;
+
+    color:#00d26a;
+
+}
+
+h1{
+
+    margin-top:10px;
+
+    font-size:42px;
+
+}
+
+h2{
+
+    color:#b88cff;
+
+}
+
+.details{
+
+    margin-top:35px;
+
+    text-align:left;
+
+    font-size:24px;
+
+    line-height:50px;
+
+}
+
+button{
+
+    margin-top:40px;
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:24px;
+
+    background:#4d8df5;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#2f73e8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="tick">
+
+✔
+
+</div>
+
+<h1>
+
+PAYMENT SUCCESSFUL
+
+</h1>
+
+<h2>
+
+Thank You For Choosing Redrive Cars
+
+</h2>
+
+<div class="details">
+
+<p>
+
+<b>Booking ID :</b>
+
+<span id="bookingId"></span>
+
+</p>
+
+<p>
+
+<b>Car :</b>
+
+<span id="carName"></span>
+
+</p>
+
+<p>
+
+<b>Amount Paid :</b>
+
+<span id="amountPaid"></span>
+
+</p>
+
+<p>
+
+<b>Status :</b>
+
+<span style="color:#00d26a;">
+Confirmed
+</span>
+
+</p>
+
+</div>
+
+<button onclick="window.location.href='index.html'">
+
+GO TO HOME
+
+</button>
+
+</div>
+
+<script>
+
+const bookingId =
+"RD" +
+Math.floor(
+100000 + Math.random()*900000
+);
+
+document.getElementById("bookingId")
+.innerText = bookingId;
+
+document.getElementById("carName")
+.innerText =
+localStorage.getItem("carName") || "Selected Car";
+
+document.getElementById("amountPaid")
+.innerText =
+"₹" +
+Number(localStorage.getItem("carPrice"))
+.toLocaleString("en-IN");
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cars by Price Range</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dark-page" onload="loadPriceResults()">
+
+<div class="header">
+    Cars by Price Range
+</div>
+
+<div style="padding: 0 60px 30px; letter-spacing: 3px;" id="priceTitle"></div>
+
+<div class="sedan-page-grid" id="priceGrid"></div>
+
+<div class="back">
+    <a href="filter.html">← BACK TO PRICE FILTER</a>
+</div>
+
+<script>
+const cars = [
+    { name: "2019 Maruti Dzire", price: 685000, img: "dzire.jpg", link: "dzire-details.html" },
+    { name: "2018 Honda City", price: 820000, img: "city.jpg", link: "city-details.html" },
+    { name: "2021 Hyundai i20", price: 890000, img: "i20.jpg", link: "i20-details.html" },
+    { name: "2021 Kia Sonet", price: 1050000, img: "sonet.jpg", link: "sonet-details.html" },
+    { name: "2019 Skoda Scala", price: 1450000, img: "scala.jpg", link: "scala-details.html" },
+    { name: "2022 Toyota Corolla Cross", price: 1890000, img: "corolla-cross.jpg", link: "corolla-cross-details.html" },
+    { name: "2020 Volvo XC90", price: 3200000, img: "volvo.jpg", link: "volvo-details.html" }
+];
+
+function loadPriceResults() {
+    const range = localStorage.getItem("selectedPriceRange");
+    const grid = document.getElementById("priceGrid");
+    const title = document.getElementById("priceTitle");
+
+    let filteredCars = [];
+
+    if (range === "below5") {
+        title.innerText = "BELOW ₹5,00,000";
+        filteredCars = cars.filter(c => c.price < 500000);
+    }
+    else if (range === "5to10") {
+        title.innerText = "₹5,00,000 – ₹10,00,000";
+        filteredCars = cars.filter(c => c.price >= 500000 && c.price <= 1000000);
+    }
+    else if (range === "10to20") {
+        title.innerText = "₹10,00,000 – ₹20,00,000";
+        filteredCars = cars.filter(c => c.price > 1000000 && c.price <= 2000000);
+    }
+    else if (range === "20to40") {
+        title.innerText = "₹20,00,000 – ₹40,00,000";
+        filteredCars = cars.filter(c => c.price > 2000000 && c.price <= 4000000);
+    }
+    else if (range === "above40") {
+        title.innerText = "ABOVE ₹40,00,000";
+        filteredCars = cars.filter(c => c.price > 4000000);
+    }
+
+    if (filteredCars.length === 0) {
+        grid.innerHTML = "<p style='padding:60px; font-size:18px;'>No cars available in this price range.</p>";
+        return;
+    }
+
+    filteredCars.forEach(car => {
+        grid.innerHTML += `
+        <a href="${car.link}" class="sedan-page-card">
+            <img src="../images/${car.img}">
+            <div class="sedan-page-text">
+                <h3>${car.name}</h3>
+                <p>₹${car.price.toLocaleString("en-IN")}</p>
+            </div>
+        </a>`;
+    });
+}
+</script>
+
+</body>
+</html>
